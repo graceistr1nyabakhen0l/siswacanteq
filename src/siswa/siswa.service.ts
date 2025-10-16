@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreateSiswaDto } from './dto/create-siswa.dto';
 
 export interface Siswa {
   nisn: string;
@@ -9,23 +10,23 @@ export interface Siswa {
 
 @Injectable()
 export class SiswaService {
-  private siswa: Siswa[] = [
-    { nisn: '12345', nama: 'Cece', alamat: 'Jl. Sawojajar', umur: 16 },
-  ];
+  private readonly siswa: CreateSiswaDto[] = [];
+  create(createSiswaDto: CreateSiswaDto) {
+    this.siswa.push(createSiswaDto)
+    return 'This action adds a new siswa';
+  }
 
-  findAll() {
-    return this.siswa;
+  findAll(): CreateSiswaDto[] {
+    return this.siswa
+    // return `This action returns all siswa`;
   }
 
   find0ne(nisn: string) {
-    const siswa = this.siswa.find((s) => s.nisn === nisn);
-    if (!siswa) {
-      throw new NotFoundException(`Siswa dengan NISN ${nisn} tidak ditemukan.`);
-    }
-    return siswa;
+    return this.siswa.find((siswa) => siswa.nisn === nisn);
+    // return `This action returns a #${nisn} siswa`;
   }
 
-  create(data: Siswa) {
+  Create(data: Siswa) {
     this.siswa.push(data);
     return data;
   }

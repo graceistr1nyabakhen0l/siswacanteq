@@ -1,14 +1,17 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { TodosModule } from './todos/todos.module';
 import { SiswaModule } from './siswa/siswa.module';
+import { PrismaService } from './prisma/prisma.service';
+import { PrismaModule } from './prisma/prisma.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
-    TodosModule, 
-    SiswaModule],
+    SiswaModule,
+    PrismaModule,
+    UsersModule],
   controllers: [AppController, ],
-  providers: [AppService, ],
+  providers: [AppService, PrismaService, ],
 })
 export class AppModule {}

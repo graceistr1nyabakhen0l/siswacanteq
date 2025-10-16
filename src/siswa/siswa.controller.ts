@@ -1,5 +1,6 @@
-import { Controller, Get, Post, Put, Delete, Param, Body } from '@nestjs/common';
+import { Controller, Get, Post, Put, Delete, Param, Body, UsePipes, ValidationPipe } from '@nestjs/common';
 import { SiswaService } from './siswa.service';
+import { CreateSiswaDto } from './dto/create-siswa.dto';
 
 @Controller('siswa')
 export class siswaController {
@@ -16,8 +17,9 @@ export class siswaController {
   }
 
   @Post()
-  create(@Body() data: any) {
-    return this.siswaService.create(data);
+  @UsePipes(new ValidationPipe)
+  create(@Body() CreateSiswaDto: CreateSiswaDto) {
+    return this.siswaService.create(CreateSiswaDto);
   }
 
   @Put(':nisn')
